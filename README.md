@@ -103,12 +103,18 @@ The local VisDrone archive is excluded from Git. The project's code license does
 
 ## Project documents
 
+- JavaScript-only Render Static Site walkthrough: [`browser-demo/README.md`](browser-demo/README.md) and [`browser-demo/index.html`](browser-demo/index.html). It loads bundled project fixture/config JSON and clearly labels its limits; it does not run the vision models or replace the FastAPI application.
+
 - Assignment alignment and current status: [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md)
 - Feature contract: [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md)
 - Data flow and run schema: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - QA scope/status: [`docs/QA_REPORT.md`](docs/QA_REPORT.md)
 - Synthetic index benchmark: [`docs/INDEX_BENCHMARK.md`](docs/INDEX_BENCHMARK.md)
 - Demo recording outline: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
+- Assignment submission report (editable source): [`docs/ASSIGNMENT_SUBMISSION_REPORT.md`](docs/ASSIGNMENT_SUBMISSION_REPORT.md)
+- Assignment submission report PDF draft: [`output/pdf/FlytBase_Drone_Security_Assignment_Report_DRAFT.pdf`](output/pdf/FlytBase_Drone_Security_Assignment_Report_DRAFT.pdf)
+- Install report PDF dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements-report.txt`
+- Rebuild the PDF with `.\.venv\Scripts\python.exe scripts\build_assignment_submission_report.py`
 - Implementation report draft: [`docs/FINAL_REPORT_DRAFT.md`](docs/FINAL_REPORT_DRAFT.md) and [rendered PDF draft](output/pdf/FlytBase_Drone_Security_Implementation_Report_DRAFT.pdf)
 - Isolated handler smoke result: [`api_handler_smoke.json`](docs/evidence/api_handler_smoke.json) (temporary database, direct Python route calls)
 - Pooled seven-sequence metrics: [`visdrone_all_sequence_summary.json`](docs/evidence/visdrone_all_sequence_summary.json)

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1df">
+  <title>Skyward · Browser Demo</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Skyward demo home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" shape-rendering="crispEdges"><rect x="20" y="17" width="8" height="14" fill="#f3ca18"/><rect x="11" y="21" width="26" height="4" fill="#174a35"/><rect x="5" y="14" width="10" height="4" fill="#174a35"/><rect x="33" y="14" width="10" height="4" fill="#174a35"/><rect x="5" y="28" width="10" height="4" fill="#174a35"/><rect x="33" y="28" width="10" height="4" fill="#174a35"/><rect x="8" y="11" width="4" height="4" fill="#e76a36"/><rect x="36" y="11" width="4" height="4" fill="#e76a36"/><rect x="8" y="32" width="4" height="4" fill="#e76a36"/><rect x="36" y="32" width="4" height="4" fill="#e76a36"/><rect x="21" y="32" width="6" height="7" fill="#174a35"/></svg></span>
+        <span class="brand-copy"><b>SKYWARD</b><small>DRONE EVIDENCE</small></span>
+      </a>
+      <div class="sidebar-label">MISSION DESK · BROWSER DEMO</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-view="replay"><span class="nav-icon">▶</span>Replay</button>
+        <button class="nav-item" data-view="map"><span class="nav-icon">⌖</span>Zone map</button>
+        <button class="nav-item" data-view="frames"><span class="nav-icon">▤</span>Frame index</button>
+        <button class="nav-item" data-view="alerts"><span class="nav-icon">◈</span>Alert log <span id="nav-alert-count" class="nav-count warm">0</span></button>
+        <button class="nav-item" data-view="evaluation"><span class="nav-icon">⌁</span>Evaluation</button>
+        <button class="nav-item" data-view="analyst"><span class="nav-icon">✳</span>Ask analyst</button>
+        <button class="nav-item" data-view="runs"><span class="nav-icon">◷</span>Run history</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="site-card">
+        <div class="site-card-top"><span class="tiny-dot"></span> CURRENT SCOPE</div>
+        <b id="side-source">Loading fixture…</b><span id="side-source-note">Browser-only sample data</span>
+        <div class="site-divider"></div>
+        <div class="site-drone"><span class="drone-pixel">✣</span><span><b>Local demo session</b><small>No data leaves this browser</small></span></div>
+      </section>
+      <div class="sidebar-foot">FRONT-END DEMO <span>JS · 0.1</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>DRONE SECURITY</span><i>/</i><b id="page-breadcrumb">OVERVIEW</b></div>
+        <div class="top-actions">
+          <div id="connection-state" class="connection"><span class="tiny-dot"></span><span>BROWSER DEMO</span></div>
+          <label class="run-picker"><span class="sr-only">Selected run scope</span><select id="run-select" aria-label="Select a saved demo run"><option value="">Loading runs…</option></select></label>
+          <button id="quick-run" class="button button-primary" type="button" disabled><span>▶</span> Run fixture</button>
+        </div>
+      </header>
+      <p id="scope-feedback" class="scope-feedback" data-kind="ready" role="status" aria-live="polite">Loading the project's authored sample and rule configuration…</p>
+
+      <div class="demo-ribbon"><b>DEMO MODE</b><span>Fixture rules and browser-loaded files only · no model inference · no live telemetry · no server writes</span><button id="about-demo" type="button">What is real here?</button></div>
+
+      <div class="page-stack">
+        <section class="app-page active" data-page="overview">
+          <section class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-mark">✳</span> EVIDENCE WORKFLOW · TRANSPARENT INPUTS</div><h1>Flight data,<br><em>with receipts.</em></h1><p class="welcome-copy">A browser-only walkthrough of frame ingestion, configured rules, searchable records and evidence-linked answers. The sample scenario and thresholds load from project JSON files.</p><button class="text-link" data-view="replay" type="button">Open replay desk <span>→</span></button></div>
+            <div class="welcome-art" aria-label="Illustrative interface artwork, not source evidence"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="art-house"><div class="roof"></div><div class="house-body"><span class="window"></span><span class="door"></span></div></div><div class="art-tree tree-one"></div><div class="art-tree tree-two"></div><div class="art-drone"><span></span><b>✣</b><span></span></div><div class="art-ground"></div><div class="art-caption">INTERFACE ART · NOT SOURCE FOOTAGE</div></div>
+          </section>
+          <section class="metrics-grid" aria-label="Run metrics">
+            <article class="metric-card metric-cream"><div class="metric-label">INDEXED RECORDS <span>↗</span></div><b id="metric-frames">—</b><small>Current scope</small><div class="metric-stamp">01</div></article>
+            <article class="metric-card metric-green"><div class="metric-label">ENTITY ROWS <span>✳</span></div><b id="metric-objects">—</b><small>Repeated observations, not identities</small><div class="metric-stamp">02</div></article>
+            <article class="metric-card metric-yellow"><div class="metric-label">ZONE EVENTS <span>↗</span></div><b id="metric-events">—</b><small>From explicit fixture zone fields</small><div class="metric-stamp">03</div></article>
+            <article class="metric-card metric-orange"><div class="metric-label">RULE ALERTS <span>!</span></div><b id="metric-alerts">—</b><small>Computed from fixture inputs</small><div class="metric-stamp">04</div></article>
+          </section>
+          <section class="overview-grid">
+            <article class="panel overview-source"><div class="panel-heading"><div><div class="eyebrow">RUN SNAPSHOT</div><h2 id="overview-run-title">Waiting for source</h2></div><span id="overview-run-status" class="session-badge">DEMO</span></div><p id="overview-run-detail" class="muted-copy"></p><div id="overview-run-provenance" class="provenance-grid"></div><div class="overview-run-summary"><div class="eyebrow">COMPUTED SUMMARY</div><p id="overview-run-summary"></p><small id="overview-run-recommendation"></small></div><div class="context-block"><div class="eyebrow">CONFIGURED ZONES</div><div id="zone-list" class="zone-list"></div></div><button class="text-link" data-view="runs" type="button">Inspect run history <span>→</span></button></article>
+            <article class="panel overview-latest"><div class="panel-heading"><div><div class="eyebrow">LATEST STORED ROW</div><h2>Selected evidence</h2></div><span id="overview-latest-time" class="time-label">NO FRAME</span></div><div id="overview-latest" class="latest-summary empty-state compact"></div><button class="text-link" data-view="frames" type="button">Open frame index <span>→</span></button></article>
+          </section>
+          <section class="overview-grid overview-lower">
+            <article class="panel index-panel"><div class="panel-heading"><div><div class="eyebrow">RECENT RECORDS</div><h2>Latest frames</h2><small id="recent-frame-scope" class="muted-copy"></small></div><button class="icon-button" data-view="frames" aria-label="Open frame index">↗</button></div><div id="recent-frame-list" class="frame-list"></div></article>
+            <article class="panel alert-panel"><div class="panel-heading"><div><div class="eyebrow">RULE OUTPUT</div><h2>Recent alerts</h2></div><span id="alert-count-pill" class="alert-count-pill">—</span></div><div id="recent-alert-list" class="alert-list"></div><button class="text-link" data-view="alerts" type="button">Open alert log <span>→</span></button></article>
+          </section>
+        </section>
+
+        <section class="app-page" data-page="replay" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">SOURCE IN · RULES OUT</div><h1>Replay,<br><em>with provenance.</em></h1><p class="welcome-copy">Run the exact authored JSON scenario through a small browser-side rule engine, or inspect JPG/PNG files selected from your device. Uploaded images are indexed as files only; this demo does not run a detector.</p></section>
+          <section class="replay-grid">
+            <article class="panel replay-panel"><div class="panel-heading"><div><div class="eyebrow">AUTHORED INPUT FIXTURE</div><h2 id="scenario-title">Project scenario</h2></div><span class="search-count">JSON · RULE DEMO</span></div><p id="scenario-description" class="muted-copy"></p><div id="scenario-zones" class="zone-list"></div><div id="rule-thresholds" class="model-cards"></div><div class="fixture-preview"><div class="fixture-preview-head"><span>INPUT RECORDS</span><b id="fixture-record-count">—</b></div><div id="fixture-input-list" class="fixture-input-list"></div></div><button id="scenario-run-button" class="button button-primary scenario-run-button" type="button" disabled><span>▶</span> Process all fixture records</button><div id="scenario-run-status" class="video-replay-status" role="status" aria-live="polite">Ready.</div><p class="callout-note"><b>Source:</b> <code>data/night_watch.json</code> and <code>data/rules.json</code> in this static demo bundle, copied from the project's source files. Alerts are deterministic fixture-rule outputs. They are not model detections.</p></article>
+            <article class="panel replay-panel"><div class="panel-heading"><div><div class="eyebrow">OPTIONAL LOCAL FILES</div><h2>Inspect real JPG / PNG frames</h2></div><span class="search-count">STAYS IN THIS TAB</span></div><p class="muted-copy">Choose ordered image files to see actual source pixels, file names and dimensions. The VisDrone archive is not bundled in this static site; select files from your local copy. Files are read by your browser and are not uploaded. No objects, locations or alerts are inferred from image content here.</p><div class="replay-controls"><label for="local-images">Select a JPG/PNG sequence</label><input id="local-images" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple><small class="muted-copy">Files are sorted by filename. MP4/video and camera streams are not supported in this static demo.</small><label for="local-frame-step">Sample every N source images</label><input id="local-frame-step" type="number" min="1" max="300" value="1"><small id="local-sample-plan" class="muted-copy">Choose files to preview the planned sample count.</small><button id="index-local-images" class="button button-dark" type="button" disabled>Index selected images <span>→</span></button><div id="local-index-status" class="video-replay-status" role="status" aria-live="polite">No local files selected.</div><div id="local-image-preview" class="sequence-preview" hidden></div></div><p class="callout-note"><b>Boundary:</b> file metadata and pixels are real inputs. Semantic detection requires the Python model service, which is intentionally not included in this frontend-only build.</p></article>
+          </section>
+          <article class="panel replay-timeline-panel"><div class="panel-heading"><div><div class="eyebrow">CURRENT RUN TRACE</div><h2 id="replay-timeline-heading">Stored frame records</h2></div><button class="text-link" data-view="frames" type="button">Inspect evidence →</button></div><p id="replay-timeline-note" class="muted-copy"></p><div id="replay-timeline-list" class="replay-timeline-list"></div></article>
+          <article class="panel pipeline-panel"><div class="panel-heading"><div><div class="eyebrow">BROWSER PIPELINE STATUS</div><h2>What this demo actually executes</h2></div><span class="time-label">NO BACKEND</span></div><div class="pipeline-stages"><div class="pipeline-stage"><span>01</span><div><b>Input</b><strong>Project JSON or local file</strong><small>Loaded by browser JavaScript</small></div></div><div class="pipeline-stage"><span>02</span><div><b>Rules</b><strong>Configured thresholds</strong><small>Fixture entities and telemetry only</small></div></div><div class="pipeline-stage"><span>03</span><div><b>Index</b><strong>Run-scoped browser state</strong><small>Persisted in localStorage for fixtures</small></div></div><div class="pipeline-stage"><span>04</span><div><b>Search</b><strong>Current scope records</strong><small>Client-side text matching</small></div></div><div class="pipeline-stage"><span>05</span><div><b>Answer</b><strong>Deterministic query router</strong><small>No LLM or model inference</small></div></div></div></article>
+        </section>
+
+        <section class="app-page" data-page="map" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">LOCAL VECTOR · ILLUSTRATIVE ONLY</div><h1>Zones and triggers,<br><em>with boundaries.</em></h1><p class="welcome-copy">The diagram is generated from the project's editable schematic configuration. It has no GPS coordinates or scale. Activity counts come only from explicit zone fields in the selected fixture run.</p></section>
+          <section class="map-workspace"><article class="panel schematic-panel"><div class="panel-heading"><div><div class="eyebrow">CONFIGURED DIAGRAM</div><h2 id="site-map-title">Loading schematic…</h2></div><span id="site-map-status" class="search-count">NO GEOLOCATION</span></div><p id="site-map-note" class="muted-copy"></p><div id="site-map-canvas" class="site-map-canvas"></div><div class="map-legend"><span><i class="legend-boundary"></i> Configured boundary</span><span><i class="legend-activity"></i> Zone-linked fixture rows</span><b>ILLUSTRATIVE · NOT GEOGRAPHIC</b></div></article><article class="panel map-activity-panel"><div class="panel-heading"><div><div class="eyebrow">CURRENT SCOPE</div><h2>Zone-linked records</h2></div><span id="map-activity-count" class="time-label">—</span></div><p class="muted-copy">These are counts by named fixture zone, not map positions.</p><div id="map-activity-list" class="map-activity-list"></div></article></section>
+          <p class="callout-note"><b>Location boundary:</b> the authored scenario includes zone labels. Local JPG imports do not. Imported images remain unlocated unless a separate trusted source provides site geometry and synchronized position data.</p>
+        </section>
+
+        <section class="app-page" data-page="frames" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">RUN-SCOPED · CLIENT-SIDE INDEX</div><h1>Frame index,<br><em>one source at a time.</em></h1><p class="welcome-copy">Search records produced by the selected browser run. Select a row to inspect its source text, fixture entities, telemetry, alerts or local image metadata.</p></section>
+          <article class="panel search-panel"><div class="panel-heading search-heading"><div><div class="eyebrow">FIND A RECORD</div><h2>Search indexed evidence</h2></div><span id="search-scope" class="search-count">SELECTED RUN</span></div><form id="search-form" class="search-form"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Object, zone, alert, frame number, file name or time" autocomplete="off"><kbd>↵</kbd></label><button class="button button-dark" type="submit">Find records <span>→</span></button></form><p id="search-scope-note" class="muted-copy search-scope-note"></p><div id="search-results" class="search-results"><span class="search-hint">Search records in the current scope.</span></div></article>
+          <section class="frame-browser-grid"><article class="panel index-panel"><div class="panel-heading"><div><div class="eyebrow">SAVED FRAME ROWS</div><h2 id="frame-list-heading">Current run</h2></div><span id="frame-total" class="search-count">—</span></div><div id="all-frame-list" class="frame-list all-frame-list"></div><div class="pagination"><button id="frame-page-prev" class="icon-button" type="button" aria-label="Previous frame page">←</button><span id="frame-page-label">Page 1</span><button id="frame-page-next" class="icon-button" type="button" aria-label="Next frame page">→</button></div></article><article class="panel evidence-panel"><div class="panel-heading"><div><div class="eyebrow">FRAME EVIDENCE</div><h2 id="evidence-heading">Choose a frame</h2></div><span id="evidence-source-kind" class="time-label">NO SELECTION</span></div><div id="frame-evidence" class="frame-evidence empty-state compact"><span>◉</span><b>Select a saved row</b><small>Evidence details will appear here.</small></div></article></section>
+        </section>
+
+        <section class="app-page" data-page="alerts" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">CONFIGURED RULE OUTPUTS</div><h1>Alert log,<br><em>with receipts.</em></h1><p class="welcome-copy">Each alert is computed from an authored scenario record and configured Python-project thresholds reproduced in JavaScript. Every row links to its source fixture frame.</p></section>
+          <article class="panel alert-panel alert-page-panel"><div class="panel-heading"><div><div class="eyebrow">CURRENT SCOPE</div><h2>Rule outputs</h2></div><span id="alert-page-total" class="alert-count-pill">—</span></div><div id="all-alerts" class="alert-list"></div></article>
+        </section>
+
+        <section class="app-page" data-page="evaluation" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">BOX MATCHING · OPTIONAL INPUT</div><h1>Measure the match,<br><em>show the source.</em></h1><p class="welcome-copy">The static demo has no detector predictions, so it cannot score model accuracy by itself. Load normalized prediction and annotation boxes to compute class-aware one-to-one IoU metrics in this browser.</p></section>
+          <article class="panel evaluation-table-panel"><div class="panel-heading"><div><div class="eyebrow">INPUT CONTRACT</div><h2>Import an evaluation JSON</h2></div><span id="evaluation-scope" class="search-count">NO MODEL OUTPUT</span></div><p class="muted-copy">Use <code>{"images":[{"source":"frame.jpg","predictions":[{"class_name":"person","bbox":[x,y,w,h],"score":0.9}],"annotations":[{"class_name":"person","bbox":[x,y,w,h]}]}]}</code>. Boxes use absolute pixel xywh coordinates in the same image dimensions. Predictions and labels must be provided by a real, traceable source. Prediction scores are filtered by the cutoff below. This lightweight evaluator does not reproduce VisDrone ignored-region handling or the project's full class-alias rules.</p><p id="evaluation-scope-note" class="callout-note">No model predictions are available from this browser demo's selected run. The example below is separate and illustrative.</p><div class="eval-import-row"><input id="evaluation-file" type="file" accept="application/json,.json"><label for="iou-threshold">IoU threshold</label><input id="iou-threshold" type="number" min="0.1" max="0.95" step="0.05" value="0.5"><label for="confidence-threshold">Score minimum</label><input id="confidence-threshold" type="number" min="0" max="0.99" step="0.05" value="0.35"><button id="load-eval-example" class="button button-dark" type="button" disabled>Load math example</button></div><p id="evaluation-status" class="callout-note"><b>Waiting for evidence.</b> No accuracy score is shown until compatible boxes are loaded.</p></article>
+          <section class="metrics-grid eval-metrics"><article class="metric-card metric-cream"><div class="metric-label">F1 SCORE</div><b id="eval-f1">—</b><small id="eval-counts">No evaluation loaded</small></article><article class="metric-card metric-green"><div class="metric-label">PRECISION</div><b id="eval-precision">—</b><small>TP / (TP + FP)</small></article><article class="metric-card metric-yellow"><div class="metric-label">RECALL</div><b id="eval-recall">—</b><small>TP / (TP + FN)</small></article><article class="metric-card metric-orange"><div class="metric-label">MATCH COUNTS</div><b id="eval-tp-fp-fn">—</b><small>TP · FP · FN</small></article></section>
+          <article class="panel evaluation-table-panel"><div class="panel-heading"><div><div class="eyebrow">PER-CLASS COUNTS</div><h2>One-to-one matches</h2></div><span id="eval-iou-label" class="search-count">IoU ≥ 0.50</span></div><div id="evaluation-table" class="table-scroll"><div class="empty-state compact"><span>⌁</span><b>No evaluation records loaded</b><small>Use a real model export and its paired annotation file, or load the clearly labeled arithmetic example.</small></div></div></article>
+        </section>
+
+        <section class="app-page" data-page="analyst" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">BOUNDED RECORD LOOKUPS</div><h1>Ask the analyst,<br><em>check every answer.</em></h1><p class="welcome-copy">A deterministic browser-side query router counts and filters saved rows. It has no LLM and cannot infer facts that are absent from the active run.</p></section>
+          <article class="panel analyst-panel analyst-page-panel"><div class="analyst-top"><span>✳</span><div><div class="eyebrow">LOCAL QUERY ROUTER</div><h2>Ask about this scope</h2></div></div><div class="agent-engine-status">JavaScript intent router · browser data only · no LLM</div><p>Each answer names its record source and links to evidence. If a question cannot be answered from the stored fields, the router says so.</p><div class="suggestion-list"><button class="suggestion" data-question="How many person records are indexed?">Person record count <span>↗</span></button><button class="suggestion" data-question="Show saved alerts">Saved alerts <span>↗</span></button><button class="suggestion" data-question="What evidence is available?">Evidence summary <span>↗</span></button><button class="suggestion" data-question="Is there a real GPS location?">Location evidence <span>↗</span></button></div><form id="agent-form" class="agent-form"><label class="sr-only" for="agent-question">Ask a question</label><input id="agent-question" type="text" placeholder="Ask about counts, zones, alerts or frames…" autocomplete="off"><button class="button button-primary" type="submit"><span>↑</span></button></form><div id="agent-response" class="agent-response" aria-live="polite"></div></article>
+        </section>
+
+        <section class="app-page" data-page="runs" hidden>
+          <section class="page-intro compact-intro"><div class="eyebrow">BROWSER LOCAL STORAGE + SESSION EVENTS</div><h1>Run history,<br><em>nothing hidden.</em></h1><p class="welcome-copy">Fixture runs persist in this browser's localStorage. Imported image pixels stay in memory only and disappear when this tab closes. Nothing is written to the Python database.</p></section>
+          <section class="runs-grid"><article class="panel index-panel"><div class="panel-heading"><div><div class="eyebrow">LOCAL DEMO RECORDS</div><h2>Saved browser runs</h2></div><button id="reset-demo" class="icon-button" type="button" title="Reset browser demo fixture runs">↻</button></div><div id="run-history-list" class="run-history-list"></div><div class="run-export-actions"><button id="export-run" class="button button-dark" type="button">Export selected run JSON</button><button id="clear-demo" class="text-link" type="button">Reset demo runs</button></div></article><article class="panel audit-panel"><div class="panel-heading"><div><div class="eyebrow">SESSION JOURNAL</div><h2>Recent browser actions</h2></div><span id="audit-count" class="search-count">—</span></div><div id="audit-list" class="audit-list"></div></article></section>
+        </section>
+      </div>
+      <footer class="page-footer"><span>SKYWARD · FRONT-END DEMO</span><span>Project JSON fixture · local browser state · no inference or live device connection</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="demo-dialog" class="demo-dialog"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close">×</button><div class="eyebrow">HONEST SCOPE</div><h2>What is real in this browser demo?</h2><ul><li>The built-in records and thresholds are loaded from the project's JSON files.</li><li>Rule outputs, run totals, search results and analyst counts are computed from those records in JavaScript.</li><li>You can inspect actual JPG/PNG files selected on your device; they remain in this tab and are not uploaded.</li><li>This build does not run YOLOS, SmolVLM, LangChain, SQLite, Python rules, GPS, a camera or a drone.</li><li>The evaluation math example is explicitly illustrative. It is not a model score.</li></ul></form></dialog>
+  <script src="./demo.js" defer></script>
+</body>
+</html>

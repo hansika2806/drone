@@ -1,0 +1,17 @@
+{
+  "fixture_type": "illustrative arithmetic example only; not model output or dataset evaluation",
+  "coordinate_note": "Boxes are xywh pixel units in the same illustrative image.",
+  "images": [
+    {
+      "source": "illustrative arithmetic example",
+      "predictions": [
+        { "class_name": "person", "bbox": [10, 10, 20, 20], "score": 0.9 },
+        { "class_name": "vehicle", "bbox": [60, 15, 20, 24], "score": 0.8 }
+      ],
+      "annotations": [
+        { "class_name": "person", "bbox": [11, 10, 20, 20] },
+        { "class_name": "person", "bbox": [40, 55, 15, 18] }
+      ]
+    }
+  ]
+}
