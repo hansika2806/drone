@@ -1,9 +1,0 @@
-{
-  "loiter_seconds": 60,
-  "reentry_absence_seconds": 300,
-  "tracking_gap_seconds": 180,
-  "stayed_event_seconds": 60,
-  "restricted_zones": ["perimeter"],
-  "vehicle_entry_limit": 3,
-  "low_battery_percent": 20
-}
