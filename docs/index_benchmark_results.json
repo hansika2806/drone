@@ -1,0 +1,28 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.7",
+    "sqlite": "3.43.1",
+    "scope": "Synthetic frame rows in a minimal SQLite frame table; bulk insert; zone index versus forced table scan."
+  },
+  "results": [
+    {
+      "frames": 10000,
+      "ingest_seconds": 0.0634,
+      "ingest_frames_per_second": 157724.2,
+      "main_gate_matching_rows": 3334,
+      "indexed_zone_query_median_ms": 0.4381,
+      "forced_full_scan_median_ms": 0.9584,
+      "query_repetitions": 9
+    },
+    {
+      "frames": 100000,
+      "ingest_seconds": 0.8525,
+      "ingest_frames_per_second": 117306.2,
+      "main_gate_matching_rows": 33334,
+      "indexed_zone_query_median_ms": 3.4777,
+      "forced_full_scan_median_ms": 24.2819,
+      "query_repetitions": 9
+    }
+  ]
+}

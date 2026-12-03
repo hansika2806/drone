@@ -1,0 +1,38 @@
+{
+  "checked_at_local": "2026-12-03",
+  "api_build_id": "scope-replay-12",
+  "execution_scope": "Python route handlers called directly in-process; temporary SQLite and audit files; no HTTP routing or project database writes",
+  "sequence_count": 7,
+  "text_scenario": {
+    "frames": 9,
+    "alerts": 3,
+    "search_query": "smoke",
+    "search_hits": 1,
+    "analyst_tool": "alert_search",
+    "analyst_evidence_rows": 1
+  },
+  "image_replay": {
+    "temporary_run_id": "6093c1824a6d4f06b78ff9e84714ee30",
+    "sequence": "uav0000305_00000_v",
+    "frame_step": 300,
+    "status": "complete",
+    "expected_samples": 2,
+    "indexed_frames": 2,
+    "frames_with_annotations": 2,
+    "exact_frame_search_hits": 1,
+    "evaluation_frames": 2,
+    "zone_events": 0,
+    "saved_alerts": 0,
+    "map_location_status": "unavailable",
+    "analyst_tool": "alert_search",
+    "analyst_evidence_rows": 0,
+    "analyst_answer": "I do not have a matching saved alert for the selected run."
+  },
+  "process_memory_sample": {
+    "baseline_rss_mb": 73.1,
+    "sampled_peak_rss_mb": 484.8,
+    "sampling_interval_ms": 50,
+    "scope_note": "Two-frame smoke run only; not a stress test or full-machine memory profile."
+  },
+  "retention_note": "The temporary database and its run records were deleted after the check; this JSON is a concise result summary, not a queryable evidence database."
+}

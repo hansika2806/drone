@@ -1,0 +1,5 @@
+# Install CPU PyTorch/TorchVision from the official CPU index first; see README.md.
+accelerate>=1.0
+torch>=2.4
+torchvision>=0.19
+transformers>=5.0,<6.0

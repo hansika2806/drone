@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "map_id": "assignment-example-schematic",
+  "title": "Example property layout",
+  "status": "illustrative_schematic",
+  "coordinate_system": "diagram_units",
+  "source_note": "An authored diagram based on the assignment's example zones. It is not a surveyed site plan, is not to scale, and has no geographic coordinates.",
+  "zone_semantics": "Zone activity comes from the selected run's structured text/event records. A marker means activity was associated with that named zone; it is not an exact subject or drone position.",
+  "view_box": [0, 0, 1000, 680],
+  "features": [
+    {
+      "id": "outer-boundary",
+      "kind": "boundary",
+      "points": [[75, 70], [925, 70], [925, 585], [75, 585], [75, 70]]
+    },
+    {
+      "id": "driveway",
+      "kind": "road",
+      "points": [[500, 680], [500, 610], [500, 565], [500, 480]]
+    },
+    {
+      "id": "service-road",
+      "kind": "road",
+      "points": [[500, 480], [620, 480], [620, 340], [765, 340]]
+    }
+  ],
+  "structures": [
+    {
+      "id": "main-structure",
+      "name": "Main structure · illustrative",
+      "polygon": [[290, 220], [520, 220], [520, 400], [290, 400]]
+    },
+    {
+      "id": "utility-yard",
+      "name": "Utility yard · illustrative",
+      "polygon": [[680, 180], [850, 180], [850, 320], [680, 320]]
+    }
+  ],
+  "zones": [
+    {
+      "id": "perimeter",
+      "name": "Perimeter",
+      "kind": "restricted",
+      "rings": [
+        [[75, 70], [925, 70], [925, 585], [75, 585], [75, 70]],
+        [[110, 105], [890, 105], [890, 550], [110, 550], [110, 105]]
+      ],
+      "label_anchor": [180, 91],
+      "activity_anchor": [150, 150]
+    },
+    {
+      "id": "main gate",
+      "name": "Main gate",
+      "kind": "access",
+      "polygon": [[445, 545], [555, 545], [555, 615], [445, 615]],
+      "label_anchor": [500, 620],
+      "activity_anchor": [500, 565]
+    },
+    {
+      "id": "garage",
+      "name": "Garage",
+      "kind": "service",
+      "polygon": [[680, 180], [850, 180], [850, 320], [680, 320]],
+      "label_anchor": [765, 332],
+      "activity_anchor": [765, 250]
+    }
+  ]
+}

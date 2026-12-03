@@ -1,0 +1,75 @@
+# Assignment alignment and implementation status
+
+## Reading the supplied documents
+
+The original four-page **FlytBase AI Engineer Assignment** is the source of required deliverables. The longer **Drone Security Agent Complete Guide** is implementation guidance and useful context; its suggested tools and examples do not override the original assignment. In particular, the assignment asks for a working video/frame pipeline, contextual AI-assisted analysis, searchable evidence, an agent/query workflow, QA, documentation, demo recordings with voiceover, and a final report. It does not require control of a real drone or a production live camera unless separately specified by the assignment contact.
+
+## What was already present before this implementation
+
+- A Python/FastAPI backend, SQLite storage, JSONL audit log, and a single scrolling dashboard.
+- An authored `night_watch.json` text fixture with simulated timestamp, zones, objects, and telemetry. Its alerts came from deterministic Python rules; they were never proof of vision detections.
+- A local VisDrone image-sequence reader for ordered JPGs, plus YOLOS-Tiny detection, a small centroid tracker, optional SmolVLM-256M captioning, separate VisDrone annotations, and run-scoped IoU evaluation.
+- Initial real image inference had run, but its output was poor: one stored frame produced 33 detector rows and the caption “Dots.” A later reproducible 210-frame sample across two sequences scored pooled class-aware F1 0.286. The separate owner-reported two-frame result near 0.41 is not reproduced or directly comparable. None of these results supports a reliable-accuracy claim.
+- A deterministic Python analyst router over database queries, but no LangChain integration and no LLM.
+- Persistent database totals across sessions, no first-class run selector, and image replay without drone/property telemetry. Old documentation contradicted the observed model execution.
+
+## Image sampling, concretely
+
+The local source consists of `VisDrone2019-VID-val/sequences/<sequence>/<seven-digit-index>.jpg` files plus per-sequence annotation text. The app does not receive or manufacture an MP4.
+
+1. `VisDroneArchive.frame_indices(sequence)` scans available image names and sorts the numeric indices.
+2. `VideoReplayRunner.start()` selects `all_frames[::frame_step]` (default step 30) and appends the final available source index when necessary.
+3. On **Analyze sampled frames**, each selected JPG is read and decoded to RGB. YOLOS runs on CPU. The tracker associates nearby candidate boxes between sampled frames. The API returns a run ID and expected sample count; the UI switches all run-scoped pages to that run.
+4. Annotation rows are looked up by the exact source frame index and stored separately from model output.
+5. `DroneSecurityPipeline.process_record()` persists the exact source path, run ID, source index, sample position, dimensions, detector model candidate rows, and latency. The annotation rows remain in a ground-truth table.
+6. Selected frames are separately sent to SmolVLM. Its caption is stored as a caption candidate with model name, latency, and review status. It does not overwrite detector output or trigger alerts.
+7. Image sequence data has no property location or capture-synchronized drone telemetry. Replay timestamps are generated for ordering. An optional numeric telemetry profile is derived from the authored scenario and labeled as simulated; it is aligned by normalized sample position only, with its zones/GPS/entities removed.
+8. Captioning is now an explicit per-run opt-in. An earlier captions-enabled pilot took 751.05 seconds overall for 13 frames; its 228.33 seconds/call timer included lazy model loading and is not steady-state generation latency. The current runner measures model load and caption generation separately; default replay skips caption-model loading and inference.
+
+## Changes in this implementation pass
+
+- Introduced persistent run records and run IDs on new text/image records; legacy frame rows are grouped by source mode and marked as having unknown original boundaries. Existing data is preserved.
+- Added run-scoped counts, alerts, searches, summaries, metrics, and analyst queries. Added an explicit cumulative all-runs option.
+- Prevented missing-zone image detections from becoming property-entry, movement/dwell events, or entry counts. Event list/count queries now require zone context.
+- Added LangChain `StructuredTool` query wrappers for text/frame filters, object/event/alert search, entry count, summaries, and object counts. The router remains deterministic and no LLM is invoked. `langchain-core` is now in `requirements.txt` and has been installed in the project `.venv` after network approval.
+- Reworked the interface into separate Overview, Replay, Frame index, Alert log, Evaluation, Ask analyst, and Run history views. Existing fonts, paper/green palette, card style, and pixel accents remain. The invented site map and person scene were removed; the remaining hero graphic is labeled as illustration.
+- Added frame source/candidate/ground-truth/ignored-region displays, box overlays, confidence when present, caption review status, per-frame stage latency, run provenance, and database/JSONL audit access. Replay sampling interval and detector cutoff are operator-adjustable and saved with each run.
+- Added a one-sentence Overview summary and review cue computed from selected-run SQLite counts and labels. It labels text-fixture data as simulated and keeps image replays explicitly unlocated.
+- Connected optional scenario-derived numeric telemetry to the sampled image replay timeline. The profile is returned by a backend endpoint, selected in Replay, mapped to samples by normalized sample position, stored with its source/profile-sample index on every frame, and visibly marked simulated. The image run's generated timestamps are identified as replay time, not source capture time. Zone, GPS, and scenario entities are deliberately excluded, so the profile can exercise a low-battery rule and frame linkage without geolocating a VisDrone candidate or claiming a real flight warning.
+- Replaced generic image prose with per-frame detector-candidate descriptions containing observed model labels, box counts, mean confidence when available, threshold and exact source-frame index. Zero candidates are described as model output at the cutoff, not scene absence. Run recommendations rank persisted frame evidence and link to a frame; the analyst's recommendation intent checks alerts/candidate records and abstains without them.
+- Added exact frame-ID and source-frame search, visible API/UI build and SQLite target identity, structured replay failure details when a run was already created, and scope-version guards so older in-flight requests cannot overwrite data after a run switch. Increased muted-text contrast and sizes while preserving the existing palette and typography. On 03 Dec 2026, the current UI loaded from the project database; the Frame index and analyst status were inspected in the browser.
+- Added a recorded caption opt-in, confidence-floor evaluation over stored candidates, ignore-annotation handling, explicit coarse VisDrone/YOLOS class aliases, a class-agnostic localization diagnostic, stage timing, batched persistence, an isolated annotated-sequence evaluation script, and a count-based pooling script. Seven sequences processed 956 annotated samples; pooled class-aware F1 is 0.275 (precision 0.271, recall 0.279), with per-sequence F1 from 0.078 to 0.450. A frame-pagination cap in the evaluation CLI was fixed and covered by a regression test; all per-sequence JSON records now include their full sample counts.
+- Current verification: **32 automated tests pass**, as do JavaScript syntax and Python compilation. New regression tests cover legacy-row migration, preserving a source frame and warning after detector-load failure, explicit evaluation frame selection, and deduplicated analyst evidence. The earlier two-frame integration test still covers sample-aligned simulated telemetry and evidence-linked low-battery rule behavior.
+- A longer isolated API acceptance run completed a 9-frame text scenario (3 alerts) and a 62-frame JPG replay at step 3 from a 184-image sequence. It checked telemetry provenance, selected versus cumulative counts, object/source-frame/time search, analyst follow-up and abstention, selected-run metrics, run summary, audit records, and the unlocated map boundary. It indexed 62/62 image samples; frame scope was 9 selected text, 62 selected image, and 71 cumulative. The API run scored class-aware F1 0.166. API server process-tree RSS peaked at 487.7 MB (83.8 MB baseline), detector latency averaged 2,143 ms/frame, and replay elapsed 156 seconds at a configured one-second interval. This cold-start CPU replay does not meet real-time throughput and is not a stress test. The test database is isolated under `tmp/`.
+- A model comparison was expanded from a 61-frame screen to **955 paired source JPGs across all seven sequences**, using the same saved annotation rows, confidence 0.35, coarse mapping, ignore handling, and IoU 0.5 evaluator. YOLOS scored F1 0.275 (10,734 TP / 28,903 FP / 27,665 FN); pinned `mshamrai/yolov8n-visdrone` scored F1 0.541 (17,023 TP / 7,553 FP / 21,376 FN). The alternate model scored higher on all seven sampled sequence groups, but its training split relative to the validation frames is unknown. Its six-sequence 894-frame pass averaged 342 ms/frame and sampled 601 MB peak RSS. This is a promising candidate result, not independent validation; the app default was not changed.
+- Created an isolated precomputed demo database with one completed 9-frame authored text run and one completed 62-frame YOLOS image replay. `scripts/run_precomputed_demo.ps1` launches the app at port 8001 against that database, without clearing or using the project default database, so the demo does not wait for inference.
+- A browser walkthrough on build `timeline-telemetry-13` previously checked selected-run and All saved runs switching, a 14-frame step-15 Replay, object/time search, analyst count/follow-up/abstention, overlays, and UI/API evaluation agreement. The new 62-frame acceptance run was checked through the same API routes, not visually in the browser; the computer-use connector reported browser access unavailable during that replay.
+- Updated README, feature spec, architecture, QA status, and demo script to distinguish verified implementation from missing proof.
+
+## Assignment alignment table
+
+| Assignment outcome | Current implementation | Honest status |
+|---|---|---|
+| Process sequential observations/video | Text fixture plus real sequential JPG replay | All seven local sequences were replayed at frame step 3: 2,846 source JPGs, 956 sampled and indexed |
+| Detect/describe image content | YOLOS-Tiny CPU plus optional SmolVLM-256M captions; evaluation-only VisDrone YOLOv8 comparison | YOLOS F1 0.275 vs alternative F1 0.541 on 955 paired frames; alternate training provenance is unknown, so it remains evaluation-only. Captions remain low-information |
+| Contextual events and deterministic alerts | Rules consume authored scenario telemetry or the explicitly selected numeric simulated profile; image candidates remain unlocated | Text rules and the profile-driven low-battery rule are covered by tests. The profile-driven alert is synthetic; neither mode creates property-location evidence for VisDrone |
+| Index and search evidence | SQLite/FTS5, frame/object/ground-truth tables and search API | Browser object/time searches and run switching passed on prior UI run; longer API acceptance passed object/exact-source/time queries and selected-vs-cumulative counts |
+| Analyst queries and evidence | LangChain StructuredTools around bounded DB functions; deterministic intent and review routing | Browser and API checks confirmed count, follow-up context and abstention. No LLM/full generative agent; this is an explicit trade-off and possible scoring risk |
+| QA and evaluation | Stored-box IoU metrics, ignored-region handling, class-agnostic diagnostic, confidence sweep, deterministic tests | 32 tests pass; JS syntax and Python compile pass; selected-run evaluation verified; vision F1 remains weak across the 956-frame sample |
+| Documentation and submission material | README, feature spec, architecture, QA status, demo outline, report draft | Technical evidence updated; final PDF still needs actual recording references; user voiceover recordings and GitHub repo/invite are not complete |
+
+## Novelty that is evidence-backed
+
+The distinctive contribution is an inspectable evidence chain rather than a generated narrative: source JPG and exact frame index → model candidate and bounding box → separate annotation comparison → optional, explicitly simulated numeric telemetry on the replay sample timeline → persisted run-scoped rule/query/audit result. Sample-order alignment is not presented as capture synchronization; a missing zone remains a hard location boundary. Per-frame text, recommendations and analyst answers cite stored candidate/alert rows and preserve the weak detector-quality caveat. Run-level provenance and legacy-boundary warnings make stale/cumulative data visible instead of disguising it as a new session.
+
+## Remaining work before claiming a complete submission
+
+1. The API checks and earlier browser checks passed. A fresh visual browser check of the 62-frame run remains useful; local browser automation was unavailable in the latest turn.
+2. Do not claim reliable visual recognition yet. The alternate aerial checkpoint did better on the paired 955-frame sample but still missed 21,376 labels, had a 601 MB sampled process peak in its six-sequence run, and has unknown training-split provenance. That resource measurement is not a head-to-head memory test. It needs independent data and a licensing review before adoption. Detector-derived descriptions inherit detection errors; the tested SmolVLM captions remain poor.
+3. The analyst remains a deterministic LangChain StructuredTool router, not a conventional LLM-backed LangChain agent. This avoids loading an unverified language model and keeps answers tied to database evidence; the evaluator may still consider it short of the requested agent implementation.
+4. Create the required voiceover screen recordings. The existing demo script is a run-of-show, not a recording. Then attach the real recording references to the report and render the final PDF.
+5. The user reserved private GitHub setup and contributor invitation; this workspace has no `.git` repository or remote, and no external sharing has occurred.
+
+## Source of truth
+
+Current feature and limitations are documented in [`README.md`](../README.md), [`FEATURE_SPEC.md`](FEATURE_SPEC.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), and [`QA_REPORT.md`](QA_REPORT.md). The page itself should be checked against API/SQLite output before recording. A model-generated caption or detector label is always a candidate, not a verified real-world fact.

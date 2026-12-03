@@ -1,0 +1,173 @@
+{
+  "run_id": "d330afbdad154761ac1d3779b046fb9d",
+  "sequence": "uav0000117_02622_v",
+  "source_frames": 349,
+  "sampled_frames_expected": 117,
+  "sampled_frames_indexed": 117,
+  "frame_step": 3,
+  "confidence_threshold": 0.35,
+  "caption_enabled": false,
+  "status": "complete",
+  "models": {
+    "detector": {
+      "id": "hustvl/yolos-tiny",
+      "loaded": true,
+      "device": "cpu",
+      "threshold": 0.35
+    },
+    "captioner": {
+      "id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "loaded": false,
+      "device": "cpu"
+    }
+  },
+  "warnings": [],
+  "stage_timings": {
+    "detector_model_load_ms": 17015.0,
+    "caption_model_load_ms": null,
+    "read_decode_ms_total": 4718.0,
+    "detector_inference_ms_total": 125987.0,
+    "tracking_ms_total": 840.0,
+    "pipeline_persist_ms_total": 11622.0,
+    "caption_generation_ms_total": 0.0,
+    "frame_processing_ms_total": 144361.0,
+    "total_run_seconds": 161.45
+  },
+  "caption_status_counts": {},
+  "detector_latency_ms": {
+    "mean": 1076.8119658126584,
+    "p95": 1391.0000000032596
+  },
+  "caption_latency_ms": {
+    "mean": null,
+    "count": 0
+  },
+  "evaluation_iou_0_5": {
+    "frames_evaluated": 117,
+    "frames_without_ground_truth": 0,
+    "prediction_boxes": 5606,
+    "raw_prediction_boxes": 7459,
+    "ignored_prediction_boxes": 1853,
+    "annotation_boxes": 5811,
+    "run_id": "d330afbdad154761ac1d3779b046fb9d",
+    "iou_threshold": 0.5,
+    "min_confidence": null,
+    "class_agnostic": false,
+    "true_positives": 1478,
+    "false_positives": 4128,
+    "false_negatives": 4333,
+    "precision": 0.26364609347128076,
+    "recall": 0.2543452073653416,
+    "f1": 0.2589121485504073,
+    "per_class": {
+      "vehicle": {
+        "tp": 29,
+        "fp": 80,
+        "fn": 677
+      },
+      "person": {
+        "tp": 789,
+        "fp": 1864,
+        "fn": 2474
+      },
+      "car": {
+        "tp": 632,
+        "fp": 1935,
+        "fn": 749
+      },
+      "van": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 309
+      },
+      "truck": {
+        "tp": 28,
+        "fp": 249,
+        "fn": 124
+      }
+    }
+  },
+  "class_agnostic_evaluation_iou_0_5": {
+    "frames_evaluated": 117,
+    "frames_without_ground_truth": 0,
+    "prediction_boxes": 5663,
+    "raw_prediction_boxes": 7459,
+    "ignored_prediction_boxes": 1796,
+    "annotation_boxes": 5811,
+    "run_id": "d330afbdad154761ac1d3779b046fb9d",
+    "iou_threshold": 0.5,
+    "min_confidence": null,
+    "class_agnostic": true,
+    "true_positives": 1984,
+    "false_positives": 3679,
+    "false_negatives": 3827,
+    "precision": 0.35034434045558893,
+    "recall": 0.341421442092583,
+    "f1": 0.34582534425658007,
+    "per_class": {
+      "all_objects": {
+        "tp": 1984,
+        "fp": 3679,
+        "fn": 3827
+      }
+    }
+  },
+  "stored_candidate_threshold_sweep_iou_0_5": [
+    {
+      "confidence_floor": 0.35,
+      "prediction_boxes": 5606,
+      "ignored_prediction_boxes": 1853,
+      "precision": 0.26364609347128076,
+      "recall": 0.2543452073653416,
+      "f1": 0.2589121485504073,
+      "class_agnostic_f1": 0.34582534425658007
+    },
+    {
+      "confidence_floor": 0.45,
+      "prediction_boxes": 4701,
+      "ignored_prediction_boxes": 1587,
+      "precision": 0.29951074239523506,
+      "recall": 0.24229908793667182,
+      "f1": 0.2678843226788432,
+      "class_agnostic_f1": 0.35456696639848556
+    },
+    {
+      "confidence_floor": 0.55,
+      "prediction_boxes": 3809,
+      "ignored_prediction_boxes": 1275,
+      "precision": 0.3402467839327908,
+      "recall": 0.22302529685080022,
+      "f1": 0.26943866943866945,
+      "class_agnostic_f1": 0.35081187299617334
+    },
+    {
+      "confidence_floor": 0.65,
+      "prediction_boxes": 2999,
+      "ignored_prediction_boxes": 922,
+      "precision": 0.38546182060686895,
+      "recall": 0.19893305799346067,
+      "f1": 0.2624290578887627,
+      "class_agnostic_f1": 0.33480275799706116
+    },
+    {
+      "confidence_floor": 0.75,
+      "prediction_boxes": 2160,
+      "ignored_prediction_boxes": 559,
+      "precision": 0.44722222222222224,
+      "recall": 0.16623644811564275,
+      "f1": 0.24237862250658637,
+      "class_agnostic_f1": 0.304152076038019
+    },
+    {
+      "confidence_floor": 0.85,
+      "prediction_boxes": 1251,
+      "ignored_prediction_boxes": 169,
+      "precision": 0.542765787370104,
+      "recall": 0.11684735845809671,
+      "f1": 0.1922967997734353,
+      "class_agnostic_f1": 0.2381895332390382
+    }
+  ],
+  "elapsed_seconds": 183.11,
+  "scope_note": "One annotated sequence at the stated sampling interval; this is a pilot measurement, not a dataset-wide accuracy claim."
+}

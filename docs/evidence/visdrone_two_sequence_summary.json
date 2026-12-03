@@ -1,0 +1,348 @@
+{
+  "generated_at_utc": "2026-12-02T18:54:00.367798+00:00",
+  "source_files": [
+    "visdrone_uav0000117_02622_v_step3.json",
+    "visdrone_uav0000339_00001_v_step3.json"
+  ],
+  "sequence_count": 2,
+  "sequence_runs": [
+    {
+      "run_id": "d330afbdad154761ac1d3779b046fb9d",
+      "sequence": "uav0000117_02622_v",
+      "source_frames": 349,
+      "sampled_frames": 117,
+      "frame_step": 3,
+      "class_aware_iou_0_5": {
+        "frames_evaluated": 117,
+        "frames_without_ground_truth": 0,
+        "prediction_boxes": 5606,
+        "raw_prediction_boxes": 7459,
+        "ignored_prediction_boxes": 1853,
+        "annotation_boxes": 5811,
+        "run_id": "d330afbdad154761ac1d3779b046fb9d",
+        "iou_threshold": 0.5,
+        "min_confidence": null,
+        "class_agnostic": false,
+        "true_positives": 1478,
+        "false_positives": 4128,
+        "false_negatives": 4333,
+        "precision": 0.26364609347128076,
+        "recall": 0.2543452073653416,
+        "f1": 0.2589121485504073,
+        "per_class": {
+          "vehicle": {
+            "tp": 29,
+            "fp": 80,
+            "fn": 677
+          },
+          "person": {
+            "tp": 789,
+            "fp": 1864,
+            "fn": 2474
+          },
+          "car": {
+            "tp": 632,
+            "fp": 1935,
+            "fn": 749
+          },
+          "van": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 309
+          },
+          "truck": {
+            "tp": 28,
+            "fp": 249,
+            "fn": 124
+          }
+        }
+      },
+      "class_agnostic_iou_0_5": {
+        "frames_evaluated": 117,
+        "frames_without_ground_truth": 0,
+        "prediction_boxes": 5663,
+        "raw_prediction_boxes": 7459,
+        "ignored_prediction_boxes": 1796,
+        "annotation_boxes": 5811,
+        "run_id": "d330afbdad154761ac1d3779b046fb9d",
+        "iou_threshold": 0.5,
+        "min_confidence": null,
+        "class_agnostic": true,
+        "true_positives": 1984,
+        "false_positives": 3679,
+        "false_negatives": 3827,
+        "precision": 0.35034434045558893,
+        "recall": 0.341421442092583,
+        "f1": 0.34582534425658007,
+        "per_class": {
+          "all_objects": {
+            "tp": 1984,
+            "fp": 3679,
+            "fn": 3827
+          }
+        }
+      }
+    },
+    {
+      "run_id": "be1330a79ffa45abaffa048fa89e8bdc",
+      "sequence": "uav0000339_00001_v",
+      "source_frames": 275,
+      "sampled_frames": 93,
+      "frame_step": 3,
+      "class_aware_iou_0_5": {
+        "frames_evaluated": 93,
+        "frames_without_ground_truth": 0,
+        "prediction_boxes": 5607,
+        "raw_prediction_boxes": 6273,
+        "ignored_prediction_boxes": 666,
+        "annotation_boxes": 4058,
+        "run_id": "be1330a79ffa45abaffa048fa89e8bdc",
+        "iou_threshold": 0.5,
+        "min_confidence": null,
+        "class_agnostic": false,
+        "true_positives": 1533,
+        "false_positives": 4074,
+        "false_negatives": 2525,
+        "precision": 0.27340823970037453,
+        "recall": 0.37777230162641695,
+        "f1": 0.31722710812209004,
+        "per_class": {
+          "van": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 287
+          },
+          "person": {
+            "tp": 739,
+            "fp": 2162,
+            "fn": 1115
+          },
+          "car": {
+            "tp": 565,
+            "fp": 1201,
+            "fn": 434
+          },
+          "vehicle": {
+            "tp": 219,
+            "fp": 452,
+            "fn": 653
+          },
+          "truck": {
+            "tp": 10,
+            "fp": 259,
+            "fn": 36
+          }
+        }
+      },
+      "class_agnostic_iou_0_5": {
+        "frames_evaluated": 93,
+        "frames_without_ground_truth": 0,
+        "prediction_boxes": 5607,
+        "raw_prediction_boxes": 6273,
+        "ignored_prediction_boxes": 666,
+        "annotation_boxes": 4058,
+        "run_id": "be1330a79ffa45abaffa048fa89e8bdc",
+        "iou_threshold": 0.5,
+        "min_confidence": null,
+        "class_agnostic": true,
+        "true_positives": 1859,
+        "false_positives": 3748,
+        "false_negatives": 2199,
+        "precision": 0.331549848403781,
+        "recall": 0.45810744208969933,
+        "f1": 0.3846870150025866,
+        "per_class": {
+          "all_objects": {
+            "tp": 1859,
+            "fp": 3748,
+            "fn": 2199
+          }
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "detector_model": "hustvl/yolos-tiny",
+    "confidence_threshold": 0.35,
+    "frame_step": 3,
+    "iou_threshold": 0.5
+  },
+  "pooled_class_aware_iou_0_5": {
+    "true_positives": 3011,
+    "false_positives": 8202,
+    "false_negatives": 6858,
+    "raw_prediction_boxes": 13732,
+    "ignored_prediction_boxes": 2519,
+    "prediction_boxes": 11213,
+    "annotation_boxes": 9869,
+    "frames_evaluated": 210,
+    "frames_without_ground_truth": 0,
+    "precision": 0.2685276018906626,
+    "recall": 0.3050967676562975,
+    "f1": 0.28564652310027516
+  },
+  "pooled_class_agnostic_iou_0_5": {
+    "true_positives": 3843,
+    "false_positives": 7427,
+    "false_negatives": 6026,
+    "raw_prediction_boxes": 13732,
+    "ignored_prediction_boxes": 2462,
+    "prediction_boxes": 11270,
+    "annotation_boxes": 9869,
+    "frames_evaluated": 210,
+    "frames_without_ground_truth": 0,
+    "precision": 0.3409937888198758,
+    "recall": 0.3894011551322322,
+    "f1": 0.36359335824778843
+  },
+  "per_class_class_aware_iou_0_5": {
+    "car": {
+      "tp": 1197,
+      "fp": 3136,
+      "fn": 1183,
+      "true_positives": 1197,
+      "false_positives": 3136,
+      "false_negatives": 1183,
+      "precision": 0.2762520193861066,
+      "recall": 0.5029411764705882,
+      "f1": 0.3566214807090719
+    },
+    "person": {
+      "tp": 1528,
+      "fp": 4026,
+      "fn": 3589,
+      "true_positives": 1528,
+      "false_positives": 4026,
+      "false_negatives": 3589,
+      "precision": 0.2751170327691754,
+      "recall": 0.2986124682431112,
+      "f1": 0.2863836566394902
+    },
+    "truck": {
+      "tp": 38,
+      "fp": 508,
+      "fn": 160,
+      "true_positives": 38,
+      "false_positives": 508,
+      "false_negatives": 160,
+      "precision": 0.0695970695970696,
+      "recall": 0.1919191919191919,
+      "f1": 0.10215053763440861
+    },
+    "van": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 596,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 596,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "vehicle": {
+      "tp": 248,
+      "fp": 532,
+      "fn": 1330,
+      "true_positives": 248,
+      "false_positives": 532,
+      "false_negatives": 1330,
+      "precision": 0.31794871794871793,
+      "recall": 0.15716096324461343,
+      "f1": 0.21034775233248515
+    }
+  },
+  "pooled_same_sample_confidence_sweep_iou_0_5": [
+    {
+      "confidence_floor": 0.35,
+      "true_positives": 3011,
+      "false_positives": 8202,
+      "false_negatives": 6858,
+      "raw_prediction_boxes": 13732,
+      "ignored_prediction_boxes": 2519,
+      "prediction_boxes": 11213,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.2685276018906626,
+      "recall": 0.3050967676562975,
+      "f1": 0.28564652310027516
+    },
+    {
+      "confidence_floor": 0.45,
+      "true_positives": 2878,
+      "false_positives": 6529,
+      "false_negatives": 6991,
+      "raw_prediction_boxes": 11502,
+      "ignored_prediction_boxes": 2095,
+      "prediction_boxes": 9407,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.3059423833315616,
+      "recall": 0.2916202249468031,
+      "f1": 0.29860967005602823
+    },
+    {
+      "confidence_floor": 0.55,
+      "true_positives": 2676,
+      "false_positives": 5039,
+      "false_negatives": 7193,
+      "raw_prediction_boxes": 9335,
+      "ignored_prediction_boxes": 1620,
+      "prediction_boxes": 7715,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.34685677252106284,
+      "recall": 0.2711520924105786,
+      "f1": 0.3043676069153776
+    },
+    {
+      "confidence_floor": 0.65,
+      "true_positives": 2430,
+      "false_positives": 3717,
+      "false_negatives": 7439,
+      "raw_prediction_boxes": 7279,
+      "ignored_prediction_boxes": 1132,
+      "prediction_boxes": 6147,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.3953147877013177,
+      "recall": 0.24622555476745364,
+      "f1": 0.30344655344655347
+    },
+    {
+      "confidence_floor": 0.75,
+      "true_positives": 2120,
+      "false_positives": 2421,
+      "false_negatives": 7749,
+      "raw_prediction_boxes": 5223,
+      "ignored_prediction_boxes": 682,
+      "prediction_boxes": 4541,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.4668575203699626,
+      "recall": 0.2148140642415645,
+      "f1": 0.29424011103400416
+    },
+    {
+      "confidence_floor": 0.85,
+      "true_positives": 1593,
+      "false_positives": 1194,
+      "false_negatives": 8276,
+      "raw_prediction_boxes": 2993,
+      "ignored_prediction_boxes": 206,
+      "prediction_boxes": 2787,
+      "annotation_boxes": 9869,
+      "frames_evaluated": 210,
+      "frames_without_ground_truth": 0,
+      "precision": 0.5715823466092572,
+      "recall": 0.16141453034755293,
+      "f1": 0.2517383059418457
+    }
+  ],
+  "scope_note": "Micro-averaged counts from the listed sampled frames across these sequences only; the same-sample confidence sweep is calibration, not independent validation."
+}

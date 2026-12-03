@@ -1,0 +1,6 @@
+# Optional, evaluation-only dependencies for scripts/compare_visdrone_models.py.
+# Core prototype replay continues to use the Transformers-based YOLOS model.
+# The model card labels the checkpoint OpenRAIL; Ultralytics documents AGPL-3.0.
+# Review both upstream terms before redistributing this optional path or weights.
+ultralytics==8.4.226
+psutil>=5.8
